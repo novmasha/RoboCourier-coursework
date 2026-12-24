@@ -16,6 +16,8 @@ public class HUDManager : MonoBehaviour
     public TextMeshProUGUI tutorialText;
 
     bool orderResultVisible;
+    int? displayedOrderSeconds;
+    int? displayedBatteryPercent;
     public GameObject messagePanel;
     public TextMeshProUGUI messageText;
     public GameObject outOfEnergyPanel;
@@ -42,18 +44,27 @@ public class HUDManager : MonoBehaviour
         if (!orderTimerText) return;
         if (time < 0f)
         {
-            orderTimerText.text = "";
+            displayedOrderSeconds = null;
+            if (!string.IsNullOrEmpty(orderTimerText.text))
+                orderTimerText.text = "";
             return;
         }
+
         int seconds = Mathf.CeilToInt(time);
+        if (displayedOrderSeconds == seconds) return;
+
         orderTimerText.text = "Время: " + seconds + " c";
+        displayedOrderSeconds = seconds;
     }
 
     public void SetBattery(float current, float max)
     {
         if (!batteryText) return;
         int percent = Mathf.RoundToInt(current / max * 100f);
+        if (displayedBatteryPercent == percent) return;
+
         batteryText.text = "Батарея: " + percent + "%";
+        displayedBatteryPercent = percent;
     }
 
     public void SetCredits(int value)
